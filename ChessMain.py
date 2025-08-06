@@ -79,6 +79,7 @@ def main():
                     gameOver = False
                     moveMade = True
                     animate = False
+                    #gameOver = False
                 
                 elif e.key == p.K_r: #Resets the board
                     gs = ChessEngine.GameState()
@@ -87,13 +88,14 @@ def main():
                     playerClicks = []
                     moveMade = False
                     animate = False
+                    #gameOver = False
 
                 elif e.key == p.K_p: #Test function
                     print(validMoves)
 
         #AI move-finder logic
         if not gameOver and not humanTurn and len(validMoves) != 0:
-            AIMove = ChessAI.greedyAlg(gs, validMoves)
+            AIMove = ChessAI.minMaxAlg(gs, validMoves)
             gs.makeMove(AIMove)
             moveMade = True
             animate = True

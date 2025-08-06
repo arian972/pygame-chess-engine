@@ -114,6 +114,9 @@ class GameState():
                 else: #Queenside castle
                     self.board[lastMove.endRow][lastMove.endCol-2] = self.board[lastMove.endRow][lastMove.endCol+1]
                     self.board[lastMove.endRow][lastMove.endCol+1] = "--"
+                
+            self.checkmate = False
+            self.stalemate = False
 
     '''
     Updates castle rights given the move
