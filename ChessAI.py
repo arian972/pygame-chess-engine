@@ -3,13 +3,14 @@ import random
 pieceScore = {"K":0, "Q":9, "R":5, "B":3, "N":3, "P":1}
 CHECKMATE = 1000
 STALEMATE = 0
-DEPTH = 3
+DEPTH = 4
 
 '''
 Picks and returns a random move
 '''
 def randomAlg(validMoves):
     return validMoves[random.randint(0, len(validMoves)-1)]
+
 
 '''
 Find the best move based on material alone
@@ -46,15 +47,17 @@ def greedyAlg(gs, validMoves):
         gs.undoMove()
     return bestPlayerMove
 
+
 '''
 Helper method to make first recursive call
 '''
-def minMaxAlg(gs, validMoves):
+def findBestMove(gs, validMoves):
     global nextMove
     nextMove = None
-    nextMoves = gs.getValidMoves()
-    random.shuffle(nextMoves)
-    findMoveMinMax(gs, nextMoves, DEPTH, gs.whiteToMove)
+    random.shuffle(validMoves)
+    #findMoveMinMax(gs, validMoves, DEPTH, gs.whiteToMove)
+    #findMoveNegaMax(gs, validMoves, DEPTH, 1 if gs.whiteToMove else -1)
+    findMoveNegaMaxAlphaBeta(gs, validMoves, DEPTH, -CHECKMATE, CHECKMATE, 1 if gs.whiteToMove else -1)
     return nextMove
 
 
@@ -92,6 +95,51 @@ def findMoveMinMax(gs, validMoves, depth, whiteToMove):
             gs.undoMove()
         return minScore
 
+
+'''
+Find best move using NegaMax
+'''
+def findMoveNegaMax(gs, validMoves, depth, turnMultiplier):
+    global nextMove
+    if depth == 0:
+        return turnMultiplier * scoreBoard(gs)
+
+    maxScore = -CHECKMATE
+    for move in validMoves:
+        gs.makeMove(move)
+        nextMoves = gs.getValidMoves()
+        score = -findMoveNegaMax(gs, nextMoves, depth-1, -turnMultiplier)
+        if score > maxScore:
+            maxScore = score
+            if depth == DEPTH:
+                nextMove = move
+        gs.undoMove()
+    return maxScore
+
+
+'''
+Find best move using NegaMax with Alpha-Beta-pruning
+'''
+def findMoveNegaMaxAlphaBeta(gs, validMoves, depth, alpha, beta, turnMultiplier):
+    global nextMove
+    if depth == 0:
+        return turnMultiplier * scoreBoard(gs)
+
+    maxScore = -CHECKMATE
+    for move in validMoves:
+        gs.makeMove(move)
+        nextMoves = gs.getValidMoves()
+        score = -findMoveNegaMaxAlphaBeta(gs, nextMoves, depth-1, -beta, -alpha, -turnMultiplier)
+        if score > maxScore:
+            maxScore = score
+            if depth == DEPTH:
+                nextMove = move
+        gs.undoMove()
+        if maxScore > alpha:
+            alpha = maxScore
+        if alpha >= beta:
+            break
+    return maxScore
 
 '''
 Score board based on material and other factors. A positive good is good for white.

@@ -95,7 +95,9 @@ def main():
 
         #AI move-finder logic
         if not gameOver and not humanTurn and len(validMoves) != 0:
-            AIMove = ChessAI.minMaxAlg(gs, validMoves)
+            AIMove = ChessAI.findBestMove(gs, validMoves)
+            if AIMove == None:
+                AIMove = ChessAI.randomAlg(validMoves)
             gs.makeMove(AIMove)
             moveMade = True
             animate = True

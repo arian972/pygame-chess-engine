@@ -11,6 +11,7 @@ class GameState():
         #The first character represents the color of the piece, 'b' or 'w'
         #The second character represents the type of the piece, 'K', 'Q', 'R', 'B', 'K', 'P'
         #"--" represents an empty space with no piece
+        
         self.board = [
             ["bR", "bN", "bB", "bQ", "bK", "bB", "bN", "bR"],
             ["bP", "bP", "bP", "bP", "bP", "bP", "bP", "bP"],
@@ -20,7 +21,8 @@ class GameState():
             ["--", "--", "--", "--", "--", "--", "--", "--"],
             ["wP", "wP", "wP", "wP", "wP", "wP", "wP", "wP"],
             ["wR", "wN", "wB", "wQ", "wK", "wB", "wN", "wR"]
-        ]
+        ]  
+
         self.moveFunctions = {"P":self.getPawnMoves, "R":self.getRookMoves, "N":self.getKnightMoves, 
                               "B":self.getBishopMoves, "Q":self.getQueenMoves, "K":self.getKingMoves}
 
